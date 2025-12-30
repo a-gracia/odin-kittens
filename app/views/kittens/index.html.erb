@@ -1,0 +1,24 @@
+<h1>Kitten's list</h1>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Cuteness</th>
+        <th>Softness</th>
+        <th>Open</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+    <% @kittens.each do |kitten| %>
+        <tr>
+            <td><%= kitten.name %></td>
+            <td><%= kitten.age %></td>
+            <td><%= kitten.cuteness %></td>
+            <td><%= kitten.softness %></td>
+            <td><%= link_to "Open", kitten_path(kitten) %></td>
+            <td><%= link_to "Edit", edit_kitten_path(kitten) %></td>
+            <td><%= button_to "Delete", kitten_path(kitten), method: :delete %></td>
+        </tr>
+    <% end %>
+</table>
